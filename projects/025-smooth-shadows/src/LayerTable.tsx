@@ -33,11 +33,9 @@ export function LayerTable({ layers }: { layers: readonly Layer[] }) {
               <td>{round(layer.spread)}</td>
               <td>
                 <span className="alpha-cell">
-                  <span
-                    className="alpha-bar"
-                    aria-hidden="true"
-                    style={{ inlineSize: `${(layer.alpha / maxAlpha) * 100}%` }}
-                  />
+                  <span className="alpha-track" aria-hidden="true">
+                    <span className="alpha-bar" style={{ inlineSize: `${(layer.alpha / maxAlpha) * 100}%` }} />
+                  </span>
                   {round(layer.alpha, 3)}
                 </span>
               </td>
