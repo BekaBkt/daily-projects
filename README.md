@@ -41,3 +41,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 022 | 2026-11-23 | [Resizable Split Pane](projects/022-split-pane) | 🧩 Component |
 | 023 | 2026-11-26 | [Iterator Helpers and Set Methods](projects/023-iterator-helpers) | 📝 TIL |
 | 024 | 2026-11-27 | [Multi-Term Highlighter](projects/024-aho-corasick-highlighter) | 🧠 Algorithm |
+| 025 | 2026-11-29 | [Smooth Shadows](projects/025-smooth-shadows) | 📱 Mini-app |
