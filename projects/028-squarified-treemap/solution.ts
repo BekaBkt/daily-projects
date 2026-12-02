@@ -195,3 +195,71 @@ export function aspectStats(tiles: readonly Tile<unknown>[]): AspectStats {
     mean: ratios.reduce((a, b) => a + b, 0) / ratios.length,
   };
 }
+
+export interface TreeNode {
+  name: string;
+  /** Used for leaves; a parent's value is always the sum of its leaves. */
+  value?: number;
+  children?: readonly TreeNode[];
+}
+
+export interface NestedTile {
+  node: TreeNode;
+  /** Names from the root down, e.g. ["src", "components", "Button.tsx"]. */
+  path: string[];
+  depth: number;
+  value: number;
+  rect: Rect;
+}
+
+export interface NestedOptions {
+  /** Gap between a parent's edge and its children, in the rect's units. */
+  padding?: number;
+  /** Stop descending below this depth (root is 0). */
+  maxDepth?: number;
+}
+
+function sumTree(node: TreeNode, totals: Map<TreeNode, number>): number {
+  let v: number;
+  if (node.children && node.children.length > 0) {
+    v = node.children.reduce((acc, child) => acc + sumTree(child, totals), 0);
+  } else {
+    v = node.value ?? 0;
+    if (!Number.isFinite(v) || v < 0) {
+      throw new RangeError(`Leaf "${node.name}" must have a finite value >= 0, got ${v}`);
+    }
+  }
+  totals.set(node, v);
+  return v;
+}
+
+function inset(rect: Rect, by: number): Rect {
+  const dx = Math.min(by, rect.width / 2);
+  const dy = Math.min(by, rect.height / 2);
+  return { x: rect.x + dx, y: rect.y + dy, width: rect.width - 2 * dx, height: rect.height - 2 * dy };
+}
+
+/**
+ * Nested treemap: squarifies each level inside its parent's tile, inset by
+ * `padding` so the hierarchy stays visible. Returns every node, parents
+ * before their children (the order to paint them in).
+ */
+export function nestedTreemap(root: TreeNode, rect: Rect, options: NestedOptions = {}): NestedTile[] {
+  assertRect(rect);
+  const { padding = 0, maxDepth = Infinity } = options;
+  if (!Number.isFinite(padding) || padding < 0) {
+    throw new RangeError("padding must be a finite number >= 0");
+  }
+  const totals = new Map<TreeNode, number>();
+  sumTree(root, totals);
+
+  const out: NestedTile[] = [];
+  const visit = (node: TreeNode, path: string[], depth: number, r: Rect) => {
+    out.push({ node, path, depth, value: totals.get(node)!, rect: r });
+    if (!node.children || node.children.length === 0 || depth >= maxDepth) return;
+    const tiles = squarify(node.children, inset(r, padding), (c) => totals.get(c)!);
+    for (const t of tiles) visit(t.item, [...path, t.item.name], depth + 1, t.rect);
+  };
+  visit(root, [root.name], 0, { ...rect });
+  return out;
+}
