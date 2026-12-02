@@ -140,3 +140,58 @@ export function squarify<T>(items: readonly T[], rect: Rect, valueOf: ValueOf<T>
 
   return items.map((item, index) => ({ item, index, rect: rects[index]! }));
 }
+
+/**
+ * Slice-and-dice: one strip per item, cut along the longer side. It keeps
+ * input order (nice for sorted data) but produces slivers once n grows.
+ * Kept here as the baseline squarify is measured against.
+ */
+export function sliceAndDice<T>(items: readonly T[], rect: Rect, valueOf: ValueOf<T>): Tile<T>[] {
+  assertRect(rect);
+  const values = readValues(items, valueOf);
+  const total = values.reduce((a, b) => a + b, 0);
+  const horizontal = rect.width >= rect.height;
+  const length = horizontal ? rect.width : rect.height;
+  let lastNonZero = -1;
+  values.forEach((v, i) => {
+    if (v > 0) lastNonZero = i;
+  });
+
+  let pos = horizontal ? rect.x : rect.y;
+  return items.map((item, index) => {
+    const v = values[index]!;
+    if (v === 0 || total === 0) return { item, index, rect: emptyAt(rect) };
+    const end = index === lastNonZero ? (horizontal ? rect.x : rect.y) + length : pos + (v / total) * length;
+    const r: Rect = horizontal
+      ? { x: pos, y: rect.y, width: end - pos, height: rect.height }
+      : { x: rect.x, y: pos, width: rect.width, height: end - pos };
+    pos = end;
+    return { item, index, rect: r };
+  });
+}
+
+/** Long side over short side; 1 is a square, Infinity a degenerate tile. */
+export function aspectRatio(rect: Rect): number {
+  const long = Math.max(rect.width, rect.height);
+  const short = Math.min(rect.width, rect.height);
+  return short === 0 ? Infinity : long / short;
+}
+
+export interface AspectStats {
+  /** Worst tile, the one that is hardest to label. */
+  max: number;
+  /** Mean over non-empty tiles. */
+  mean: number;
+}
+
+/** Aspect ratio summary over the non-empty tiles of a layout. */
+export function aspectStats(tiles: readonly Tile<unknown>[]): AspectStats {
+  const ratios = tiles
+    .filter((t) => t.rect.width > 0 && t.rect.height > 0)
+    .map((t) => aspectRatio(t.rect));
+  if (ratios.length === 0) return { max: 0, mean: 0 };
+  return {
+    max: ratios.reduce((a, b) => Math.max(a, b), 0),
+    mean: ratios.reduce((a, b) => a + b, 0) / ratios.length,
+  };
+}
