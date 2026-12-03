@@ -45,3 +45,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 026 | 2026-11-30 | [Toast Notifications](projects/026-toast-notifications) | 🧩 Component |
 | 027 | 2026-12-01 | [URL State with URLSearchParams](projects/027-url-search-params) | 📝 TIL |
 | 028 | 2026-12-02 | [Squarified Treemap](projects/028-squarified-treemap) | 🧠 Algorithm |
+| 029 | 2026-12-03 | [Regex Playground](projects/029-regex-playground) | 📱 Mini-app |
