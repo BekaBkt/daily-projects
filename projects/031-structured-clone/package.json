@@ -1,0 +1,28 @@
+{
+  "name": "structured-clone",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "ex:1": "tsx examples/01-what-it-copies.ts",
+    "ex:2": "tsx examples/02-what-it-refuses.ts",
+    "ex:3": "tsx examples/03-transfer.ts",
+    "ex:4": "tsx examples/04-undo-history.ts",
+    "ex:5": "tsx examples/05-palette-editor.tsx",
+    "examples": "npm run ex:1 && npm run ex:2 && npm run ex:3 && npm run ex:4 && npm run ex:5"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
