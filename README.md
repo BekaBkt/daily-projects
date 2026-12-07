@@ -48,3 +48,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 029 | 2026-12-03 | [Regex Playground](projects/029-regex-playground) | 📱 Mini-app |
 | 030 | 2026-12-04 | [Accessible Tabs](projects/030-accessible-tabs) | 🧩 Component |
 | 031 | 2026-12-05 | [structuredClone and Undo History](projects/031-structured-clone) | 📝 TIL |
+| 032 | 2026-12-07 | [Median Cut Palette](projects/032-median-cut-palette) | 🧠 Algorithm |
