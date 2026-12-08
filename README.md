@@ -49,3 +49,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 030 | 2026-12-04 | [Accessible Tabs](projects/030-accessible-tabs) | 🧩 Component |
 | 031 | 2026-12-05 | [structuredClone and Undo History](projects/031-structured-clone) | 📝 TIL |
 | 032 | 2026-12-07 | [Median Cut Palette](projects/032-median-cut-palette) | 🧠 Algorithm |
+| 033 | 2026-12-08 | [Shortcut Recorder](projects/033-shortcut-recorder) | 📱 Mini-app |
