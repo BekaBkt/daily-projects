@@ -167,7 +167,7 @@ export function findConflicts(
       conflicts.push({
         severity: "info",
         message:
-          "Single-key shortcut: fine because it can be remapped here and is ignored while typing in fields (WCAG 2.1.4).",
+          "Single-key shortcut: okay because it can be remapped and is skipped while typing (WCAG 2.1.4).",
       });
     }
 
