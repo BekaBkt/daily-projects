@@ -1,0 +1,470 @@
+:root {
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --text: #1d1b22;
+  --muted: #5e5a68;
+  --border: #d8d4cc;
+  --accent: #2f5bd3;
+  --accent-soft: #e2e9fd;
+  --focus: #2f5bd3;
+  --radius: 18px;
+  --gap: 16px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111016;
+    --surface: #1b1a22;
+    --text: #ecebf2;
+    --muted: #a3a0b0;
+    --border: #36343f;
+    --accent: #8fa8ff;
+    --accent-soft: #283055;
+    --focus: #aebfff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+kbd {
+  font: inherit;
+  font-size: 0.85em;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+/* ---------- page ---------- */
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 16px 64px;
+  display: grid;
+  gap: 48px;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page__header h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  margin: 6px 0 12px;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.demo {
+  display: grid;
+  gap: 16px;
+}
+
+.demo__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.demo__heading h2 {
+  font-size: 1.15rem;
+}
+
+.demo__heading p,
+.page__footer {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- carousel ---------- */
+
+.carousel {
+  --slide-size: 86%;
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+.carousel__controls {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel__dots {
+  display: flex;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.carousel__button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.carousel__button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.carousel__button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.carousel__button[aria-disabled="true"]:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+/* 24px hit area around a 10px dot */
+.carousel__dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.carousel__dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: width 200ms, background-color 200ms;
+}
+
+.carousel__dot:hover::before {
+  background: var(--muted);
+}
+
+.carousel__dot[aria-current="true"]::before {
+  width: 20px;
+  background: var(--accent);
+}
+
+.carousel__dot:focus-visible {
+  outline-offset: 0;
+}
+
+.carousel__track {
+  order: 1;
+  position: relative; /* slides' offsetLeft is measured from here */
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__slide {
+  flex: 0 0 var(--slide-size);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  transition: opacity 300ms;
+}
+
+.carousel__slide[inert] {
+  opacity: 0.55;
+}
+
+.carousel__progress {
+  order: 3;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.carousel__progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: carousel-progress linear forwards;
+}
+
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 720px) {
+  .carousel--cards {
+    --slide-size: calc((100% - var(--gap)) / 2.15);
+  }
+}
+
+/* ---------- trip slides ---------- */
+
+.trip {
+  --sky-1: #ffd6a5;
+  --sky-2: #ff9f7a;
+  --back: #7a5c8f;
+  --front: #3e2f56;
+  --sun: #fff4d6;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 180px auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.trip--aurora {
+  --sky-1: #0b1a3a;
+  --sky-2: #1f6f78;
+  --back: #29466b;
+  --front: #0f2341;
+  --sun: #b9ffe1;
+}
+
+.trip--peaks {
+  --sky-1: #cfe6ff;
+  --sky-2: #8fb8e8;
+  --back: #a6b7cc;
+  --front: #4c6580;
+  --sun: #ffffff;
+}
+
+.trip--coast {
+  --sky-1: #ffe3b8;
+  --sky-2: #ffb38a;
+  --back: #e98b6b;
+  --front: #2b6c9e;
+  --sun: #fff8e1;
+}
+
+.trip--city {
+  --sky-1: #f6d1dc;
+  --sky-2: #c49bc2;
+  --back: #8a6b9c;
+  --front: #4a3a5e;
+  --sun: #ffe6ec;
+}
+
+.trip--desert {
+  --sky-1: #ffcf99;
+  --sky-2: #f08a4b;
+  --back: #c8613a;
+  --front: #8e3b22;
+  --sun: #fff1cc;
+}
+
+.trip__scene {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-1), var(--sky-2));
+}
+
+.trip__sun {
+  position: absolute;
+  top: 28px;
+  right: 18%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 40px var(--sun);
+}
+
+.trip__layer {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.trip__layer--back {
+  height: 70%;
+  background: var(--back);
+  clip-path: polygon(0 60%, 18% 30%, 34% 55%, 52% 15%, 70% 50%, 86% 25%, 100% 45%, 100% 100%, 0 100%);
+}
+
+.trip__layer--front {
+  height: 45%;
+  background: var(--front);
+  clip-path: polygon(0 50%, 22% 30%, 45% 60%, 66% 35%, 100% 55%, 100% 100%, 0 100%);
+}
+
+.trip--city .trip__layer--back {
+  clip-path: polygon(0 40%, 10% 40%, 10% 20%, 20% 20%, 20% 50%, 34% 50%, 34% 10%, 42% 0, 50% 10%, 50% 45%, 64% 45%, 64% 25%, 78% 25%, 78% 55%, 90% 55%, 90% 30%, 100% 30%, 100% 100%, 0 100%);
+}
+
+.trip--coast .trip__layer--front {
+  height: 30%;
+  clip-path: polygon(0 30%, 25% 20%, 50% 30%, 75% 20%, 100% 30%, 100% 100%, 0 100%);
+}
+
+.trip--desert .trip__layer--back {
+  clip-path: polygon(0 70%, 12% 20%, 26% 22%, 30% 70%, 55% 65%, 62% 10%, 80% 12%, 86% 60%, 100% 55%, 100% 100%, 0 100%);
+}
+
+.trip__body {
+  padding: 18px 20px 20px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.trip__body h3 {
+  font-size: 1.4rem;
+}
+
+.trip__body p {
+  color: var(--muted);
+}
+
+.trip__meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.trip__save {
+  justify-self: start;
+  margin-top: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trip__save[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* ---------- highlight slides ---------- */
+
+.highlight {
+  height: 100%;
+  min-height: 200px;
+  padding: 22px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.highlight h3 {
+  font-size: 1.15rem;
+}
+
+.highlight p:last-child {
+  color: var(--muted);
+}
+
+.highlight__tag {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__slide,
+  .carousel__dot::before,
+  .carousel__button {
+    transition: none;
+  }
+
+  .carousel__progress {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .carousel__dot::before {
+    background: CanvasText;
+  }
+
+  .carousel__dot[aria-current="true"]::before {
+    background: Highlight;
+  }
+
+  .carousel__progress span {
+    background: Highlight;
+  }
+
+  .trip__save[aria-pressed="true"] {
+    border-width: 3px;
+  }
+}
