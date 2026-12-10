@@ -1,0 +1,26 @@
+{
+  "name": "react-19-actions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "ex:1": "tsx examples/01-action-functions.ts",
+    "ex:2": "tsx examples/02-optimistic-rebase.ts",
+    "ex:3": "tsx examples/03-comment-thread.tsx",
+    "examples": "npm run ex:1 && npm run ex:2 && npm run ex:3"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
