@@ -51,3 +51,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 032 | 2026-12-07 | [Median Cut Palette](projects/032-median-cut-palette) | 🧠 Algorithm |
 | 033 | 2026-12-08 | [Shortcut Recorder](projects/033-shortcut-recorder) | 📱 Mini-app |
 | 034 | 2026-12-09 | [Accessible Carousel](projects/034-accessible-carousel) | 🧩 Component |
+| 035 | 2026-12-10 | [React 19 Actions: useActionState and useOptimistic](projects/035-react-19-actions) | 📝 TIL |
