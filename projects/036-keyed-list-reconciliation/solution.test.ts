@@ -160,3 +160,51 @@ describe("applyPatch", () => {
     ).toThrow(/already in the list/);
   });
 });
+
+describe("reconcile on random lists", () => {
+  /** A random subset of 0..pool-1 in random order. */
+  function randomList(rand: () => number, pool: number, keep: number): number[] {
+    const keys = Array.from({ length: pool }, (_, i) => i).filter(() => rand() < keep);
+    for (let i = keys.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [keys[i], keys[j]] = [keys[j]!, keys[i]!];
+    }
+    return keys;
+  }
+
+  it("always reproduces next, with the minimum number of moves", () => {
+    const rand = mulberry32(2026);
+    for (let round = 0; round < 500; round++) {
+      const pool = 1 + Math.floor(rand() * 25);
+      const prev = randomList(rand, pool, 0.7);
+      const next = randomList(rand, pool, 0.7);
+      const { stats } = roundTrip(prev, next);
+
+      // Nodes in both lists, read in next's order, as old positions. Any set
+      // of untouched nodes must already be in order, so it is an increasing
+      // subsequence of this; everything else in it has to move.
+      const oldPos = new Map(prev.map((key, i) => [key, i]));
+      const shared = next.filter((key) => oldPos.has(key)).map((key) => oldPos.get(key)!);
+      const mustMove = shared.length - lisLengthSlow(shared);
+
+      expect(stats.moved).toBe(mustMove);
+      expect(stats.kept + stats.moved).toBe(shared.length);
+      expect(stats.removed).toBe(prev.length - shared.length);
+      expect(stats.inserted).toBe(next.length - shared.length);
+    }
+  });
+
+  it("only moves what changed when one item is dragged", () => {
+    const rand = mulberry32(7);
+    for (let round = 0; round < 100; round++) {
+      const list = Array.from({ length: 50 }, (_, i) => i);
+      const from = Math.floor(rand() * list.length);
+      const to = Math.floor(rand() * list.length);
+      const next = [...list];
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item!);
+      const { ops } = roundTrip(list, next);
+      expect(ops.length).toBe(from === to ? 0 : 1);
+    }
+  });
+});
