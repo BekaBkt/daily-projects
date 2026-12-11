@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { longestIncreasingSubsequence } from "./solution";
+import { applyPatch, longestIncreasingSubsequence, reconcile } from "./solution";
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -66,5 +66,97 @@ describe("longestIncreasingSubsequence", () => {
         expect(seq[lis[i]!]!).toBeGreaterThan(seq[lis[i - 1]!]!);
       }
     }
+  });
+});
+
+/** Diffs, applies, and checks the patch really produces `next`. */
+function roundTrip<K>(prev: K[], next: K[]) {
+  const patch = reconcile(prev, next);
+  expect(applyPatch(prev, patch.ops)).toEqual(next);
+  return patch;
+}
+
+const chars = (s: string) => [...s];
+
+describe("reconcile", () => {
+  it("emits nothing for identical lists", () => {
+    const { ops, stats } = roundTrip(chars("abcde"), chars("abcde"));
+    expect(ops).toEqual([]);
+    expect(stats).toEqual({ kept: 5, moved: 0, inserted: 0, removed: 0 });
+  });
+
+  it("builds from and clears to an empty list", () => {
+    expect(roundTrip([], chars("abc")).ops).toEqual([
+      { type: "insert", key: "c", before: null },
+      { type: "insert", key: "b", before: "c" },
+      { type: "insert", key: "a", before: "b" },
+    ]);
+    expect(roundTrip(chars("abc"), []).stats.removed).toBe(3);
+  });
+
+  it("appends and prepends without touching the rest", () => {
+    expect(roundTrip(chars("abc"), chars("abcd")).ops).toEqual([
+      { type: "insert", key: "d", before: null },
+    ]);
+    expect(roundTrip(chars("abc"), chars("xabc")).ops).toEqual([
+      { type: "insert", key: "x", before: "a" },
+    ]);
+  });
+
+  it("removes from the middle after trimming prefix and suffix", () => {
+    expect(roundTrip(chars("abxyc"), chars("abc")).ops).toEqual([
+      { type: "remove", key: "x" },
+      { type: "remove", key: "y" },
+    ]);
+  });
+
+  it("moves one node when one node moved", () => {
+    // Dragging "e" to the front: a-d keep their relative order.
+    const { ops, stats } = roundTrip(chars("abcde"), chars("eabcd"));
+    expect(ops).toEqual([{ type: "move", key: "e", before: "a" }]);
+    expect(stats).toEqual({ kept: 4, moved: 1, inserted: 0, removed: 0 });
+  });
+
+  it("swaps two nodes with two moves, not a rebuild", () => {
+    const { stats } = roundTrip(chars("abcdef"), chars("aecdbf"));
+    expect(stats.moved).toBe(2);
+    expect(stats.kept).toBe(4);
+  });
+
+  it("reverses n nodes with n - 1 moves", () => {
+    const { stats } = roundTrip(chars("abcdef"), chars("fedcba"));
+    expect(stats.moved).toBe(5);
+  });
+
+  it("mixes removals, inserts and moves", () => {
+    const { ops, stats } = roundTrip(chars("abcdefg"), chars("aedxcbg"));
+    // e, d, c, b are fully reversed: one of them stays, three move.
+    expect(stats).toEqual({ kept: 3, moved: 3, inserted: 1, removed: 1 });
+    // Removals always come first.
+    expect(ops[0]).toEqual({ type: "remove", key: "f" });
+  });
+
+  it("works with numeric keys", () => {
+    roundTrip([1, 2, 3, 4], [4, 3, 5, 1]);
+  });
+
+  it("rejects duplicate keys", () => {
+    expect(() => reconcile(chars("aba"), chars("ab"))).toThrow(/Duplicate key a in prev/);
+    expect(() => reconcile(chars("ab"), chars("bb"))).toThrow(/Duplicate key b in next/);
+  });
+});
+
+describe("applyPatch", () => {
+  it("does not mutate its input", () => {
+    const list = chars("abc");
+    applyPatch(list, [{ type: "remove", key: "a" }]);
+    expect(list).toEqual(chars("abc"));
+  });
+
+  it("throws on ops that do not fit the list", () => {
+    expect(() => applyPatch(chars("ab"), [{ type: "remove", key: "z" }])).toThrow(/not in the list/);
+    expect(() =>
+      applyPatch(chars("ab"), [{ type: "insert", key: "a", before: null }]),
+    ).toThrow(/already in the list/);
   });
 });
