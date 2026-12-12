@@ -53,3 +53,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 034 | 2026-12-09 | [Accessible Carousel](projects/034-accessible-carousel) | 🧩 Component |
 | 035 | 2026-12-10 | [React 19 Actions: useActionState and useOptimistic](projects/035-react-19-actions) | 📝 TIL |
 | 036 | 2026-12-11 | [Keyed List Reconciliation](projects/036-keyed-list-reconciliation) | 🧠 Algorithm |
+| 037 | 2026-12-12 | [Grid Areas Editor](projects/037-grid-areas-editor) | 📱 Mini-app |
