@@ -56,3 +56,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 037 | 2026-12-12 | [Grid Areas Editor](projects/037-grid-areas-editor) | 📱 Mini-app |
 | 038 | 2026-12-13 | [Menu Button](projects/038-menu-button) | 🧩 Component |
 | 039 | 2026-12-14 | [Change Array by Copy for React State](projects/039-change-array-by-copy) | 📝 TIL |
+| 040 | 2026-12-15 | [Stroke Simplification](projects/040-stroke-simplification) | 🧠 Algorithm |
