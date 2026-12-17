@@ -58,3 +58,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 039 | 2026-12-14 | [Change Array by Copy for React State](projects/039-change-array-by-copy) | 📝 TIL |
 | 040 | 2026-12-15 | [Stroke Simplification](projects/040-stroke-simplification) | 🧠 Algorithm |
 | 041 | 2026-12-16 | [Semver Range Checker](projects/041-semver-range-checker) | 📱 Mini-app |
+| 042 | 2026-12-17 | [Date Picker](projects/042-date-picker) | 🧩 Component |
