@@ -60,3 +60,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 041 | 2026-12-16 | [Semver Range Checker](projects/041-semver-range-checker) | 📱 Mini-app |
 | 042 | 2026-12-17 | [Date Picker](projects/042-date-picker) | 🧩 Component |
 | 043 | 2026-12-19 | [Coordinating Tabs: BroadcastChannel and Web Locks](projects/043-cross-tab-coordination) | 📝 TIL |
+| 044 | 2026-12-20 | [Fractional Indexing](projects/044-fractional-indexing) | 🧠 Algorithm |
