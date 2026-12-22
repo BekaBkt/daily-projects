@@ -1,0 +1,427 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1a1d24;
+  --muted: #5a6270;
+  --border: #d8dce3;
+  --accent: #5b3bdb;
+  --accent-soft: #ece7ff;
+  --shape: #c9cfdb;
+  --shape-stroke: #4a5160;
+  --active: #e8590c;
+  --control: #0b7285;
+  --warn: #8a5a00;
+  --warn-soft: #fff3d6;
+  --error: #b02a37;
+  --focus: #f08c00;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --surface: #1a1d24;
+    --text: #e6e8ed;
+    --muted: #9aa2b1;
+    --border: #2c313c;
+    --accent: #a993ff;
+    --accent-soft: #2a2350;
+    --shape: #353b48;
+    --shape-stroke: #aab2c2;
+    --active: #ff922b;
+    --control: #3bc9db;
+    --warn: #ffc94d;
+    --warn-soft: #3a2f12;
+    --error: #ff8787;
+    --focus: #ffb347;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+code,
+textarea,
+input,
+select {
+  font-family: var(--mono);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+h3 {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.app {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.lede {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+input[type="number"] {
+  width: 4rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+select {
+  padding: 0.2rem 0.3rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.presets,
+.toggles,
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.toggles {
+  gap: 1rem;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.segments-panel {
+  align-content: start;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.canvas path,
+.canvas line,
+.canvas polyline,
+.canvas circle,
+.canvas ellipse {
+  vector-effect: non-scaling-stroke;
+}
+
+.shape {
+  fill: none;
+  stroke: var(--shape-stroke);
+  stroke-width: 1.5;
+}
+
+.shape.filled {
+  fill: var(--shape);
+}
+
+.hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  cursor: pointer;
+}
+
+.active {
+  fill: none;
+  stroke: var(--active);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.active.dashed {
+  stroke-dasharray: 6 5;
+}
+
+.ghost {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+
+.arm {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 1.25;
+}
+
+.control {
+  fill: var(--surface);
+  stroke: var(--control);
+  stroke-width: 2;
+}
+
+.control.reflected {
+  fill: var(--control);
+}
+
+.anchor {
+  fill: var(--active);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.anchor.start {
+  fill: var(--surface);
+  stroke: var(--active);
+}
+
+.overlay {
+  pointer-events: none;
+}
+
+.meta,
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.segments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  max-height: 26rem;
+  overflow-y: auto;
+}
+
+.segments button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  gap: 0.5rem;
+  align-items: baseline;
+  text-align: left;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.segments button:hover {
+  background: var(--bg);
+}
+
+.segments button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.letter {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.end {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.badge {
+  font-size: 0.78rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.source {
+  margin: 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.args {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.args div {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+}
+
+.args dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.args dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.output {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.block {
+  display: block;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip,
+  .segments button {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+}
