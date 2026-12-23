@@ -62,3 +62,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 043 | 2026-12-19 | [Coordinating Tabs: BroadcastChannel and Web Locks](projects/043-cross-tab-coordination) | 📝 TIL |
 | 044 | 2026-12-20 | [Fractional Indexing](projects/044-fractional-indexing) | 🧠 Algorithm |
 | 045 | 2026-12-22 | [SVG Path Inspector](projects/045-svg-path-inspector) | 📱 Mini-app |
+| 046 | 2026-12-23 | [Tag Input](projects/046-tag-input) | 🧩 Component |
