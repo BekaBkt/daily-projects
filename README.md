@@ -64,3 +64,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 045 | 2026-12-22 | [SVG Path Inspector](projects/045-svg-path-inspector) | 📱 Mini-app |
 | 046 | 2026-12-23 | [Tag Input](projects/046-tag-input) | 🧩 Component |
 | 047 | 2026-12-24 | [Explicit Resource Management: using and DisposableStack](projects/047-explicit-resource-management) | 📝 TIL |
+| 048 | 2026-12-25 | [Quadtree Hit Testing](projects/048-quadtree-hit-testing) | 🧠 Algorithm |
