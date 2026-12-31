@@ -68,3 +68,4 @@ Each folder in [`projects/`](projects) is a self-contained project with its own 
 | 049 | 2026-12-27 | [Specificity Calculator](projects/049-specificity-calculator) | 📱 Mini-app |
 | 050 | 2026-12-29 | [Sortable Data Table](projects/050-sortable-data-table) | 🧩 Component |
 | 051 | 2026-12-30 | [Promise.withResolvers for UI Flows](projects/051-promise-with-resolvers) | 📝 TIL |
+| 052 | 2026-12-31 | [Sprite Atlas Packing](projects/052-sprite-atlas-packing) | 🧠 Algorithm |
