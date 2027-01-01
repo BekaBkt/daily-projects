@@ -1,0 +1,368 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1a1c24;
+  --muted: #5d6170;
+  --border: #d5d8e0;
+  --empty: #e7e9ee;
+  --focus: #2f4fd1;
+  --shadow: 0 1px 2px rgb(16 20 40 / 0.06), 0 6px 20px rgb(16 20 40 / 0.08);
+  /* Lightness per level: light theme darkens as activity grows. */
+  --l1: 0.86;
+  --l2: 0.74;
+  --l3: 0.61;
+  --l4: 0.48;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1015;
+    --surface: #181a22;
+    --text: #e6e7ee;
+    --muted: #9ca0b2;
+    --border: #333746;
+    --empty: #242733;
+    --focus: #9fb1ff;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px rgb(0 0 0 / 0.45);
+    /* …and dark theme brightens, so "more" always means "more contrast". */
+    --l1: 0.38;
+    --l2: 0.5;
+    --l3: 0.64;
+    --l4: 0.78;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 16px 64px;
+  display: grid;
+  gap: 24px;
+}
+
+.intro h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
+.intro p,
+.help,
+.empty {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+kbd {
+  font: inherit;
+  font-size: 0.85em;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Habits */
+
+.habits,
+.board {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.habit-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.habit-list li {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.habit-list li:has(.habit[aria-pressed="true"]) {
+  border-color: oklch(var(--l3) 0.14 var(--hue));
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.habit,
+.remove {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.habit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit[aria-pressed="true"] {
+  background: oklch(var(--l1) 0.06 var(--hue) / 0.6);
+  font-weight: 600;
+}
+
+.remove {
+  padding-inline: 10px;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+}
+
+.remove:hover {
+  color: var(--text);
+}
+
+.habit:focus-visible,
+.remove:focus-visible {
+  outline-offset: -3px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: oklch(var(--l3) 0.15 var(--hue));
+}
+
+.add {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.add input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.add button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--focus);
+  color: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Board */
+
+.board {
+  display: grid;
+  gap: 16px;
+}
+
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.stats dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stats dd {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  /* Room for focus rings on the edge cells. */
+  padding: 4px;
+  margin: -4px;
+}
+
+.heatmap {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.heatmap th {
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.heatmap .month {
+  height: 16px;
+  /* Let the label spill over the next columns instead of widening its own. */
+  max-width: 13px;
+  overflow: visible;
+}
+
+.heatmap .weekday {
+  padding-right: 6px;
+  line-height: 1;
+}
+
+.cell {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border-radius: 3px;
+  background: var(--empty);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.cell[data-level="1"] {
+  background: oklch(var(--l1) 0.08 var(--hue));
+}
+.cell[data-level="2"] {
+  background: oklch(var(--l2) 0.12 var(--hue));
+}
+.cell[data-level="3"] {
+  background: oklch(var(--l3) 0.15 var(--hue));
+}
+.cell[data-level="4"] {
+  background: oklch(var(--l4) 0.15 var(--hue));
+}
+
+.cell[aria-disabled] {
+  background: transparent;
+  cursor: default;
+}
+
+.heatmap .cell:not([aria-disabled]):hover {
+  transform: scale(1.2);
+}
+
+.cell[data-today] {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+
+.heatmap .cell:focus-visible {
+  outline-offset: 1px;
+  transform: scale(1.2);
+}
+
+.board-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.focused {
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.legend .cell {
+  display: inline-block;
+  cursor: default;
+}
+
+.legend .cell:first-of-type {
+  margin-left: 4px;
+}
+
+.legend .cell:last-of-type {
+  margin-right: 4px;
+}
+
+@media (forced-colors: active) {
+  .cell {
+    border: 1px solid CanvasText;
+  }
+  .cell[data-level="0"],
+  .cell[aria-disabled] {
+    border-style: dotted;
+  }
+  .cell:not([data-level="0"]):not([aria-disabled]) {
+    background: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+  .heatmap .cell:not([aria-disabled]):hover,
+  .heatmap .cell:focus-visible {
+    transform: none;
+  }
+}
